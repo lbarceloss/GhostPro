@@ -1,0 +1,255 @@
+<Window x:Class="SmartCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Smart Calculator - Acrisio SuperSS Dev"
+        Width="720" Height="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#1a1a2e">
+
+    <Window.Resources>
+        <!-- Dark modern styling -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#7f5af0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,8,0,4"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#b8c1ec"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#16213e"/>
+            <Setter Property="Foreground" Value="#eaeaea"/>
+            <Setter Property="BorderBrush" Value="#0f3460"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinWidth" Value="100"/>
+        </Style>
+        <Style x:Key="ComboStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="#16213e"/>
+            <Setter Property="Foreground" Value="#eaeaea"/>
+            <Setter Property="BorderBrush" Value="#0f3460"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinWidth" Value="100"/>
+        </Style>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#7f5af0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6c47d9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#5a3ab8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30,20">
+            
+            <!-- Title -->
+            <TextBlock Text="Smart Calculator" FontSize="28" FontWeight="Bold" 
+                       Foreground="#e2e2e2" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <!-- Client Config Expander -->
+            <Expander Header="Client Config" Foreground="#7f5af0" FontSize="14" FontWeight="SemiBold" 
+                      IsExpanded="False" Margin="0,0,0,10">
+                <Border Background="#16213e" CornerRadius="6" Padding="15,10" Margin="0,5,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Width:" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="tbRelWidth" Style="{StaticResource InputBox}" Margin="0,2"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Height:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                        <TextBox Grid.Row="0" Grid.Column="3" x:Name="tbRelHeight" Style="{StaticResource InputBox}" Margin="0,2"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Smart Dev Limit:" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" x:Name="tbSmartDevLimit" Style="{StaticResource InputBox}" Margin="0,2"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Auto Fit:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                        <CheckBox Grid.Row="1" Grid.Column="3" x:Name="cbAutoFit" IsChecked="True" VerticalAlignment="Center" Margin="0,2"/>
+                    </Grid>
+                </Border>
+            </Expander>
+
+            <!-- Character Stats Expander -->
+            <Expander Header="Character Stats" Foreground="#7f5af0" FontSize="14" FontWeight="SemiBold" 
+                      IsExpanded="False" Margin="0,0,0,10">
+                <Border Background="#16213e" CornerRadius="6" Padding="15,10" Margin="0,5,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Power:" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="tbPower" Style="{StaticResource InputBox}" Margin="0,2"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Ring Power:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                        <TextBox Grid.Row="0" Grid.Column="3" x:Name="tbAuxpartPwr" Style="{StaticResource InputBox}" Margin="0,2"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Card Power:" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" x:Name="tbCardPwr" Style="{StaticResource InputBox}" Margin="0,2"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Mascot Power:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" x:Name="tbMascotPwr" Style="{StaticResource InputBox}" Margin="0,2"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Card PS Power:" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="tbCardPsPwr" Style="{StaticResource InputBox}" Margin="0,2"/>
+                    </Grid>
+                </Border>
+            </Expander>
+
+            <!-- Mycella Expander -->
+            <Expander Header="Mycella" Foreground="#7f5af0" FontSize="14" FontWeight="SemiBold" 
+                      IsExpanded="False" Margin="0,0,0,10">
+                <Border Background="#16213e" CornerRadius="6" Padding="15,10" Margin="0,5,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Degree:" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="tbMycDegree" Style="{StaticResource InputBox}" Margin="0,2"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Align Degree:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                            <TextBox Grid.Row="0" Grid.Column="3" x:Name="tbMycAlignDeg" Style="{StaticResource InputBox}" Margin="0,2"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Slope Break:" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="tbMycSlopeBreak" Style="{StaticResource InputBox}" Margin="0,2"/>
+                        </Grid>
+                        <Button Content="Calcule Slope" Style="{StaticResource ActionButton}" 
+                                Margin="0,10,0,0" HorizontalAlignment="Stretch" Click="CalcMycella_Click"/>
+                    </StackPanel>
+                </Border>
+            </Expander>
+
+            <!-- Separator -->
+            <Border Height="1" Background="#0f3460" Margin="0,10"/>
+
+            <!-- Main Calculator Section -->
+            <TextBlock Text="Shot Parameters" Style="{StaticResource SectionLabel}" Margin="0,10,0,6"/>
+            <Border Background="#16213e" CornerRadius="6" Padding="15,10" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Club:" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cmbClub" Style="{StaticResource ComboStyle}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Shot:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                    <ComboBox Grid.Row="0" Grid.Column="3" x:Name="cmbShot" Style="{StaticResource ComboStyle}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Power Shot:" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="cmbPowerShot" Style="{StaticResource ComboStyle}" Margin="0,2"/>
+                </Grid>
+            </Border>
+
+            <Border Background="#16213e" CornerRadius="6" Padding="15,10" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Distance:" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="tbDistance" Style="{StaticResource InputBox}" Margin="0,2"/>
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Height:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                    <TextBox Grid.Row="0" Grid.Column="3" x:Name="tbHeight" Style="{StaticResource InputBox}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Wind:" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" x:Name="tbWind" Style="{StaticResource InputBox}" Margin="0,2"/>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Degree:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                    <TextBox Grid.Row="1" Grid.Column="3" x:Name="tbDegree" Style="{StaticResource InputBox}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Ground:" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="tbGround" Style="{StaticResource InputBox}" Margin="0,2"/>
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="Spin:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                    <TextBox Grid.Row="2" Grid.Column="3" x:Name="tbSpin" Style="{StaticResource InputBox}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Curve:" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" x:Name="tbCurve" Style="{StaticResource InputBox}" Margin="0,2"/>
+                    <TextBlock Grid.Row="3" Grid.Column="2" Text="Slope Break:" Style="{StaticResource FieldLabel}" Margin="15,0,8,0"/>
+                    <TextBox Grid.Row="3" Grid.Column="3" x:Name="tbSlopeBreak" Style="{StaticResource InputBox}" Margin="0,2"/>
+                </Grid>
+            </Border>
+
+            <!-- Calculate Button -->
+            <Button Content="Calcule" Style="{StaticResource ActionButton}" 
+                    HorizontalAlignment="Stretch" Margin="0,5,0,15" Click="Calc_Click"/>
+
+            <!-- Result Display -->
+            <Border Background="#0a0a23" CornerRadius="8" Padding="20,15" MinHeight="60">
+                <TextBlock x:Name="tbResult" 
+                           Foreground="White" FontSize="16" FontWeight="SemiBold"
+                           TextWrapping="Wrap" HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Footer -->
+            <TextBlock Text="Developped by Acrisio SuperSS Dev" 
+                       Foreground="#555" FontSize="12" HorizontalAlignment="Center" Margin="0,15,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

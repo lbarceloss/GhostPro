@@ -1,0 +1,551 @@
+﻿<Window x:Class="GhostPro.Calc_S8"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GhostPro"
+        mc:Ignorable="d"
+        Title="Smart Calculator"
+        Height="830" Width="349"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseDown="Window_MouseDown"
+        Loaded="Window_Loaded"
+        Topmost="True">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="HeaderBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#1E293B" Offset="0"/>
+            <GradientStop Color="#0F172A" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#101722"/>
+            <Setter Property="Foreground" Value="#67E8F9"/>
+            <Setter Property="BorderBrush" Value="#1E293B"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#0EA5E9"/>
+                                <Setter TargetName="border" Property="Background" Value="#141E30"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#0EA5E9" BlurRadius="6" ShadowDepth="0" Opacity="0.6"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#101722"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="#1E293B"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="Height" Value="24"/>
+        </Style>
+
+        <Style x:Key="MiniBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Margin" Value="2,0"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="11">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#0EA5E9"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#0EA5E9" BlurRadius="5" ShadowDepth="0" Opacity="0.8"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#0284C7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SectionHeader" TargetType="Border">
+            <Setter Property="Background" Value="#111827"/>
+            <Setter Property="BorderBrush" Value="#1F2937"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,6,0,6"/>
+        </Style>
+
+        <Style x:Key="ShotTypeBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#334155"/>
+                                <Setter Property="Foreground" Value="#F8FAFC"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#0F172A"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SyncBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#38BDF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#0369A1"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#0F172A"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#38BDF8" BlurRadius="8" ShadowDepth="0" Opacity="0.6"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#0284C7"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CalculateBtn" TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0EA5E9" Offset="0"/>
+                        <GradientStop Color="#2563EB" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0,8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#38BDF8" BlurRadius="12" ShadowDepth="0" Opacity="0.8"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="border" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#38BDF8" Offset="0"/>
+                                            <GradientStop Color="#3B82F6" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1D4ED8"/>
+                                <Setter TargetName="border" Property="Effect" Value="{x:Null}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="MainBorder" Background="#0B1320" BorderThickness="1" BorderBrush="#1E293B" CornerRadius="8">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="3" Opacity="0.7"/>
+        </Border.Effect>
+        <Grid>
+            <local:SnowBackground x:Name="SnowBg" Grid.RowSpan="4" Opacity="0.4"/>
+            <StackPanel>
+
+            <Grid Background="{StaticResource HeaderBrush}" Height="30" MouseDown="Grid_MouseDown" Cursor="SizeAll">
+                <Grid.Clip>
+                    <RectangleGeometry RadiusX="8" RadiusY="8" Rect="0,0,349,30"/>
+                </Grid.Clip>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Path Data="M 0,0 L 8,4 L 0,8 Z" Fill="#38BDF8" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <Path.Effect>
+                            <DropShadowEffect Color="#38BDF8" BlurRadius="5" ShadowDepth="0" Opacity="0.8"/>
+                        </Path.Effect>
+                    </Path>
+                    <TextBlock Text="Smart Calculator Pro" FontSize="13" FontWeight="Bold" Foreground="#F8FAFC"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="✕" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#94A3B8" Background="Transparent" BorderThickness="0" Margin="0,0,8,0" Width="24" Height="24" Click="CloseBtn_Click" Cursor="Hand" VerticalAlignment="Center">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="12">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#EF4444"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+
+            <StackPanel Margin="12,8,12,12">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="6"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="⟳ Synchronize" Height="28"
+                            Style="{StaticResource SyncBtn}"
+                            HorizontalContentAlignment="Left" Padding="10,0" Click="btnSync_Click"/>
+                    <Button Grid.Column="2" Content="⚙ Settings" Height="28" Width="90"
+                            Style="{StaticResource SyncBtn}"
+                            HorizontalContentAlignment="Center" Padding="6,0" Click="btnSettings_Click"/>
+                </Grid>
+
+                <Border Cursor="Hand" MouseDown="TogglePower_MouseDown" Background="#111827">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource SectionHeader}">
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#1F2937"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ArrowPower" Text="▼ " FontSize="10" Foreground="#38BDF8"/>
+                        <TextBlock Text="Power Options" Foreground="#E2E8F0" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="AreaPower">
+                    <Grid Margin="4,2,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="145"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBox Grid.Row="0" Grid.Column="0" x:Name="tbRingPower" Text="0" PreviewTextInput="OnlyFloat"/>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbRingPower"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbRingPower"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Ring" Margin="8,0,0,0"/>
+
+                        <TextBox Grid.Row="1" Grid.Column="0" x:Name="tbMascotPower" Text="0" PreviewTextInput="OnlyFloat"/>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbMascotPower"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbMascotPower"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Mascot" Margin="8,0,0,0"/>
+
+                        <TextBox Grid.Row="2" Grid.Column="0" x:Name="tbCardPower" Text="0" PreviewTextInput="OnlyFloat"/>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbCardPower"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbCardPower"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="Card" Margin="8,0,0,0"/>
+
+                        <TextBox Grid.Row="3" Grid.Column="0" x:Name="tbCardPsPower" Text="0" PreviewTextInput="OnlyFloat"/>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbCardPsPower"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbCardPsPower"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="3" Grid.Column="2" Text="Card PS" Margin="8,0,0,0"/>
+
+                        <TextBox Grid.Row="4" Grid.Column="0" x:Name="tbPower" Text="30" PreviewTextInput="OnlyFloat"/>
+                        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbPower"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbPower"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="4" Grid.Column="2" Text="Stat" Margin="8,0,0,0"/>
+                    </Grid>
+
+                </StackPanel>
+
+                <Border Cursor="Hand" MouseDown="ToggleSetup_MouseDown" Background="#111827">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource SectionHeader}">
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#1F2937"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ArrowSetup" Text="▼ " FontSize="10" Foreground="#38BDF8"/>
+                        <TextBlock Text="Shot Setup" Foreground="#E2E8F0" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="AreaSetup">
+                    <Grid Margin="4,2,0,4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Club: " Width="80" Foreground="#94A3B8"/>
+                            <ComboBox x:Name="cbClub" Width="110" SelectedIndex="0" Foreground="Black">
+                                <ComboBoxItem Content="1W"/>
+                                <ComboBoxItem Content="2W"/>
+                                <ComboBoxItem Content="3W"/>
+                                <ComboBoxItem Content="2I"/>
+                                <ComboBoxItem Content="3I"/>
+                                <ComboBoxItem Content="4I"/>
+                                <ComboBoxItem Content="5I"/>
+                                <ComboBoxItem Content="6I"/>
+                                <ComboBoxItem Content="7I"/>
+                                <ComboBoxItem Content="8I"/>
+                                <ComboBoxItem Content="9I"/>
+                                <ComboBoxItem Content="PW"/>
+                                <ComboBoxItem Content="SW"/>
+                            </ComboBox>
+                            <CheckBox x:Name="ClubAutocb" Content="Auto" VerticalAlignment="Center" Margin="10,0,0,0" Click="ClubAutocb_Click"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                            <TextBlock Text="Shot Type:" Margin="0,0,0,5" Foreground="#94A3B8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="btnDunk" Content=" Dunk " Click="btnShotType_Click" Style="{StaticResource ShotTypeBtn}" Tag="Dunk"/>
+                                <Button x:Name="btnTomahawk" Content=" Tomahawk " Click="btnShotType_Click" Style="{StaticResource ShotTypeBtn}" Tag="Tomahawk"/>
+                                <Button x:Name="btnSpike" Content=" Spike " Click="btnShotType_Click" Style="{StaticResource ShotTypeBtn}" Tag="Spike"/>
+                                <Button x:Name="btnCobra" Content=" Cobra " Click="btnShotType_Click" Style="{StaticResource ShotTypeBtn}" Tag="Cobra"/>
+                            </StackPanel>
+                            <ComboBox x:Name="cbShot" Visibility="Collapsed" SelectedIndex="0">
+                                <ComboBoxItem Content="Dunk"/>
+                                <ComboBoxItem Content="Tomahawk"/>
+                                <ComboBoxItem Content="Spike"/>
+                                <ComboBoxItem Content="Cobra"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                            <TextBlock Text="Power Shot: " Width="80" Foreground="#94A3B8"/>
+                            <ComboBox x:Name="cbPowerShot" Width="110" SelectedIndex="0" Foreground="Black">
+                                <ComboBoxItem Content="No Power Shot"/>
+                                <ComboBoxItem Content="1 Power Shot"/>
+                                <ComboBoxItem Content="2 Power Shot"/>
+                                <ComboBoxItem Content="15y Power Shot" IsEnabled="False"/>
+                            </ComboBox>
+                            <CheckBox x:Name="PsAutocb" Content="Auto" VerticalAlignment="Center" Margin="10,0,0,0" Click="PsAutocb_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <Border Cursor="Hand" MouseDown="ToggleConditions_MouseDown" Background="#111827">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource SectionHeader}">
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#1F2937"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ArrowConditions" Text="▼ " FontSize="10" Foreground="#38BDF8"/>
+                        <TextBlock Text="Shot Data" Foreground="#E2E8F0" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="AreaConditions">
+                    <Grid Margin="4,2,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="145"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                            <RowDefinition Height="28"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBox x:Name="tbDist" Grid.Row="0" Text="0.0"/>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbDist"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbDist"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Distance (y)" Margin="8,0,0,0"/>
+
+                        <TextBox x:Name="tbHeight" Grid.Row="1" Text="0.0"/>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbHeight"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbHeight"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Height (m)" Margin="8,0,0,0"/>
+
+                        <TextBox x:Name="tbWind" Grid.Row="2" Text="0"/>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbWind"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbWind"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="Wind (m/s)" Margin="8,0,0,0"/>
+
+                        <TextBox x:Name="tbAng" Grid.Row="3" Text="0.00"/>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbAng"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbAng"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="3" Grid.Column="2" Text="Angle (deg)" Margin="8,0,0,0"/>
+
+                        <TextBox x:Name="tbSlope" Grid.Row="4" Text="0.00"/>
+                        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbSlope"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbSlope"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="4" Grid.Column="2" Text="Slope (px)" Margin="8,0,0,0"/>
+
+                        <TextBox x:Name="tbGround" Grid.Row="5" Text="100"/>
+                        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbGround"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbGround"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="5" Grid.Column="2" Text="Terrain (%)" Margin="8,0,0,0"/>
+
+                        <TextBox x:Name="tbSpin" Grid.Row="6" Text="0"/>
+                        <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbSpin"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbSpin"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="6" Grid.Column="2" Text="Spin (px)" Margin="8,0,0,0"/>
+
+                        <TextBox x:Name="tbCurve" Grid.Row="7" Text="0"/>
+                        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                            <Button Style="{StaticResource MiniBtn}" Content="-" Click="BtnMinus_Click" Tag="tbCurve"/>
+                            <Button Style="{StaticResource MiniBtn}" Content="+" Click="BtnPlus_Click" Tag="tbCurve"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="7" Grid.Column="2" Text="Curve (px)" Margin="8,0,0,0"/>
+                    </Grid>
+                </StackPanel>
+
+                <Button x:Name="btnCalcular" Content="Calculate Shot"
+                        Height="32" Margin="0,15,0,10"
+                        Style="{StaticResource CalculateBtn}"
+                        Click="btnCalcular_Click" />
+
+                <Border Background="#101722" CornerRadius="6" BorderBrush="#1E293B" BorderThickness="1" Padding="12,10">
+                    <StackPanel>
+                        <TextBlock Text="RESULT" Foreground="#0EA5E9" FontWeight="Bold" FontSize="11" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="resultadoTEXT"
+                                   Text="Synchronize or fill values and click Calculate."
+                                   Foreground="#F8FAFC" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="shotInfoTEXT"
+                                   Foreground="#94A3B8"
+                                   FontFamily="Consolas"
+                                   FontSize="11"
+                                   Margin="0,4,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </StackPanel>
+        </Grid>
+    </Border>
+</Window>

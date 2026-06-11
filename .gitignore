@@ -1,0 +1,43 @@
+# ---- Build output ----
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x86/
+x64/
+
+# ---- NuGet ----
+packages/
+*.nupkg
+nuget.exe
+
+# ---- Visual Studio / Rider ----
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*_wpftmp.csproj
+
+# ---- Build / tool logs (do not commit) ----
+build_log.txt
+errors.txt
+trainer.txt
+*.log
+msbuild*.log
+
+# ---- App runtime / update artifacts ----
+*.old
+settings.json
+
+# ---- Server backend (NEVER publish) ----
+ghostpro.php
+*.php
+
+# ---- Editor / tooling local config ----
+.claude/settings.local.json
+
+# ---- OS noise ----
+Thumbs.db
+desktop.ini
+.DS_Store
