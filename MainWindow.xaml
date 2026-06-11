@@ -344,7 +344,9 @@
             </Grid>
 
             <Border Grid.Row="2" Background="#101722" CornerRadius="0,0,8,8" BorderBrush="#1E293B" BorderThickness="0,1,0,0">
-                <TextBlock Text="GhostPro v2.0 - Public Build" Foreground="#475569" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,15,0" FontSize="11"/>
+                <TextBlock Foreground="#475569" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,15,0" FontSize="11">
+                    <Run Text="GhostPro v2.0 - Public Build  |  "/><Hyperlink NavigateUri="https://www.hkfirewall.com" RequestNavigate="SiteLink_RequestNavigate" Foreground="#38BDF8" Cursor="Hand">www.hkfirewall.com</Hyperlink>
+                </TextBlock>
             </Border>
         </Grid>
     </Border>

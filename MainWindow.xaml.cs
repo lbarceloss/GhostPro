@@ -56,6 +56,13 @@ namespace GhostPro
         private void CloseButton_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
         private void MinimizeButton_Click(object sender, RoutedEventArgs e) => this.WindowState = WindowState.Minimized;
 
+        private void SiteLink_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+            try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); }
+            catch { }
+            e.Handled = true;
+        }
+
         private void Tab_Click(object sender, MouseButtonEventArgs e)
         {
             TextBlock clickedTab = sender as TextBlock;
