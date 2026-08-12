@@ -103,7 +103,6 @@ namespace GhostPro
         private double gridPersonagemMem;
         private string ventoMem;
         private int terrenoMem, driverMem, psAutoMem;
-        private int clubMemIndex;
 
         private float windSinMem, windCosMem;
         private float camSinMem, camCosMem;
@@ -425,6 +424,11 @@ namespace GhostPro
 
         private void btnSync_Click(object sender, RoutedEventArgs e)
         {
+            SincronizarCampos();
+        }
+
+        private void SincronizarCampos()
+        {
             double dist = Distancia(pin1Mem, tee1Mem, pin3Mem, tee3Mem);
             double alt = Altura(tee2Mem, pin2Mem);
             double slope = quebraBola(senoBolaMem, cosBolaMem, eixoxMem, eixoyMem);
@@ -445,14 +449,43 @@ namespace GhostPro
             tbSpin.Text = Format(Math.Round(spinMem, 2));
             tbCurve.Text = Format(Math.Round(curvaMem, 2));
 
-            if (clubMemIndex >= 0 && clubMemIndex < cbClub.Items.Count)
+            SincronizarClubeEPs();
+        }
+
+        private void SincronizarClubeEPs()
+        {
+            if (ClubAutocb.IsChecked == true)
             {
-                cbClub.SelectedIndex = clubMemIndex;
+                if (driverMem >= 0 && driverMem < cbClub.Items.Count && cbClub.SelectedIndex != driverMem)
+                {
+                    cbClub.SelectedIndex = driverMem;
+                }
             }
+
+            if (PsAutocb.IsChecked == true)
+            {
+                int psIndex = psAutoMem;
+                if (psIndex < 0) psIndex = 0;
+                if (psIndex >= cbPowerShot.Items.Count) psIndex = cbPowerShot.Items.Count - 1;
+
+                if (cbPowerShot.SelectedIndex != psIndex)
+                {
+                    cbPowerShot.SelectedIndex = psIndex;
+                }
+            }
+        }
+
+        private int GetClubIndex()
+        {
+            int idx = cbClub.SelectedIndex;
+            if (idx < 0 || idx >= ClubData.Clubs.Length) idx = 0;
+            return idx;
         }
 
         private void btnCalcular_Click(object sender, RoutedEventArgs e)
         {
+            SincronizarCampos();
+
             try
             {
                 int pwr = ParseInt(tbPower.Text);
@@ -476,7 +509,7 @@ namespace GhostPro
 
                 var result = CalculateWithSmartCalc(
                     pwr, ring, card, mascot, cardPs,
-                    cbClub.SelectedIndex, cbShot.SelectedIndex, cbPowerShot.SelectedIndex,
+                    GetClubIndex(), cbShot.SelectedIndex, cbPowerShot.SelectedIndex,
                     distance, height, wind, degree, ground, spin, curva, slopeBreak);
 
                 if (result.Found)
@@ -552,30 +585,7 @@ namespace GhostPro
                 case "COBRA": SetButtonVisual(btnCobra, new SolidColorBrush(Color.FromRgb(14, 165, 233)), Brushes.White); break;
             }
 
-            double dist = Distancia(pin1Mem, tee1Mem, pin3Mem, tee3Mem);
-            double alt = Altura(tee2Mem, pin2Mem);
-            double slope = quebraBola(senoBolaMem, cosBolaMem, eixoxMem, eixoyMem);
-            int terreno = Terreno(terrenoMem);
-            string ventoForca = ventoMem;
-
-            double windDir = AngleDegFromSinCos(windSinMem, windCosMem, INVERT_Y);
-            double aimDir = AngleDegFromSinCos(camSinMem, camCosMem, INVERT_Y);
-            double anguloBruto = AimRelativeToWind(windDir, aimDir);
-            double anguloFinal = ToUiAngle(anguloBruto, UI_OFFSET_DEG, INVERT_ROTATION);
-
-            tbDist.Text = Format(dist);
-            tbHeight.Text = Format(alt);
-            tbWind.Text = ventoForca;
-            tbAng.Text = Format(Math.Round(anguloFinal, 2));
-            tbSlope.Text = Format(slope);
-            tbGround.Text = terreno.ToString();
-            tbSpin.Text = Format(Math.Round(spinMem, 2));
-            tbCurve.Text = Format(Math.Round(curvaMem, 2));
-
-            if (clubMemIndex >= 0 && clubMemIndex < cbClub.Items.Count)
-            {
-                cbClub.SelectedIndex = clubMemIndex;
-            }
+            SincronizarCampos();
 
             try
             {
@@ -599,7 +609,7 @@ namespace GhostPro
 
                 var result = CalculateWithSmartCalc(
                     pwr, ring, card, mascot, cardPs,
-                    cbClub.SelectedIndex, shotIndex, cbPowerShot.SelectedIndex,
+                    GetClubIndex(), shotIndex, cbPowerShot.SelectedIndex,
                     distance, height, wind, degree, ground, spin, curva, slopeBreak);
 
                 if (result.Found)
@@ -920,8 +930,6 @@ namespace GhostPro
                 driverMem = m.ReadByte("ProjectG.exe+69B139");
                 spinMem = m.ReadFloat("ProjectG.exe+007229D8,0x9C,0x28,0x34,0xC,0x0,0x0,0x24", "", false);
                 curvaMem = m.ReadFloat("ProjectG.exe+007229D8,0x9C,0x28,0x34,0xC,0x0,0x0,0x20", "", false);
-
-                clubMemIndex = m.ReadInt("ProjectG.exe+69B108");
 
                 try
                 {
